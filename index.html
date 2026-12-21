@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#04211d" />
+    <title>一棵送给你的圣诞树</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='9' fill='%2304211d'/%3E%3Cpath fill='%23f7ce77' d='M4 11q8-3 16 2 8-5 16-2v20q-9-3-16 1-7-4-16-1Z'/%3E%3Cpath fill='none' stroke='%23825522' d='M20 13v19'/%3E%3Cpath fill='%23993724' d='m25 19 5-1v16l-2.5-2-2.5 2Z'/%3E%3C/svg%3E"
+    />
+    <script type="module" crossorigin src="./assets/index-BQtGvDam.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/three-core-KBxwRRVx.js">
+    <link rel="modulepreload" crossorigin href="./assets/three-renderer-CokSB89A.js">
+    <link rel="stylesheet" crossorigin href="./assets/index-zG4CSsG3.css">
+  </head>
+  <body>
+    <main id="game" data-phase="snow">
+      <canvas id="sky" aria-hidden="true"></canvas>
+      <canvas id="stage" tabindex="0" aria-label="雪夜里的圣诞树，拖动树枝或按左右方向键点灯"></canvas>
+      <canvas id="effects" aria-hidden="true"></canvas>
+      <button id="star-button" aria-label="树顶的星星" hidden></button>
+      <div id="santa" hidden>
+        <button id="santa-button" aria-label="和圣诞老人打个招呼" aria-controls="santa-bubble">
+          <span class="say-hi" aria-hidden="true">
+            <svg
+              viewBox="0 0 30 30"
+              fill="none"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-width="1.8"
+            >
+              <path d="M8 24 5 18c-1-3 2-5 4-2l1 1-2-6c-2-8 10-11 12-3l3 12Z" fill="#c33b27" />
+              <path d="M8 24l15-5 1 4-14 5Z" fill="#fff1cf" stroke-linejoin="round" />
+              <path d="M2 8q-1 3 1 5M24 3q3 2 3 6" />
+            </svg>
+            打个招呼
+          </span>
+        </button>
+        <p id="santa-bubble" role="status" hidden>
+          能帮我找到那几个调皮的🥔嘛，<span>我将送你一份<strong>圣诞礼物</strong></span>
+        </p>
+      </div>
+      <div id="players" hidden>
+        <button aria-label="戴棒球帽的土豆人"></button>
+        <button aria-label="戴格子帽的土豆人"></button>
+        <button aria-label="把眼镜架在头顶的土豆人"></button>
+      </div>
+
+      <div id="tools" hidden>
+        <div id="counter" role="status" hidden>
+          <img src="./art/potato-1.webp" alt="已找到的土豆人" />
+          <b id="found">0/3</b>
+        </div>
+        <button id="weather" class="tool" hidden aria-label="开始下雪" data-icon="snow">
+          <i aria-hidden="true"></i>
+        </button>
+        <button id="sound" class="tool" aria-label="关闭音乐" aria-pressed="true" data-icon="sound"></button>
+        <button id="fullscreen" class="tool" aria-label="进入全屏" data-icon="expand"></button>
+      </div>
+
+      <div id="opening" aria-live="polite" hidden>
+        <p id="drag-hint">
+          <svg
+            viewBox="0 0 60 36"
+            fill="none"
+            stroke="currentColor"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="1.7"
+            aria-hidden="true"
+          >
+            <path d="M14 17H3l5-5m-5 5 5 5m38-5h11l-5-5m5 5-5 5" />
+            <g class="drag-hand">
+              <path
+                d="M24 24l-4-5c-2-3 1-5 3-3l3 3V6a2.2 2.2 0 014.4 0v9-3a2.2 2.2 0 014.4 0v4-2.5a2.2 2.2 0 014.4 0v4-1.4a2.2 2.2 0 014.4 0v5q0 3-3.7 8v2h-12v-2Z"
+                fill="#0c3429"
+              />
+            </g>
+          </svg>
+          <span>用<span class="mouse">鼠标</span><span class="touch">手指</span>拖动圣诞树，点亮彩灯</span>
+        </p>
+        <button id="begin" lang="en" class="gilt" data-icon="snow" hidden>Stop Snowwing</button>
+      </div>
+      <section id="task" hidden>
+        <h2 id="instruction" aria-live="polite"></h2>
+        <div class="gauges">
+          <div class="gauge" id="first-blow" role="progressbar" aria-label="第一次吹气" aria-valuenow="0">
+            <div></div>
+          </div>
+          <div class="gauge" id="second-blow" role="progressbar" aria-label="第二次吹气" aria-valuenow="0">
+            <div></div>
+          </div>
+          <div id="charge" role="progressbar" aria-label="星星充能" aria-valuenow="0">
+            <i></i><i></i><i></i><i></i><i></i>
+          </div>
+        </div>
+        <button id="camera" class="gilt" aria-pressed="false" data-icon="camera">开启摄像头</button>
+        <p id="status" role="status"></p>
+      </section>
+      <aside id="preview" hidden aria-label="本机摄像头预览"></aside>
+
+      <button id="show-gift" class="gilt" data-icon="gift" hidden>打开圣诞礼物</button>
+      <p id="loading" role="status">正在收集雪花…</p>
+      <dialog id="reward" aria-labelledby="greeting" aria-describedby="letter">
+        <button class="close" aria-label="回到小镇" data-icon="close"></button>
+        <h2 id="greeting">圣诞快乐！</h2>
+        <div class="treats">
+          <figure>
+            <img src="./art/mooncake.webp" alt="红色礼盒和切开的云腿月饼" />
+          </figure>
+          <figure>
+            <img src="./art/chestnut.webp" alt="金黄色礼盒和桂花栗子酥" />
+          </figure>
+        </div>
+        <p id="letter"></p>
+        <button id="restart" class="gilt" data-icon="replay">再玩一次</button>
+      </dialog>
+    </main>
+  </body>
+</html>
